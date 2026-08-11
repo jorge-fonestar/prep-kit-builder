@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuletas de Radio — Kit OFFLINE</title>
+<style>
+  :root{ --bg:#0f1720; --card:#182430; --ink:#e8eef4; --mut:#9fb2c4; --acc:#4aa8ff; --line:#26384a; --red:#ff6b6b; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f4f7fa; --card:#fff; --ink:#14202b; --mut:#5a6b7a; --acc:#0a66c2; --line:#e2e9f0; --red:#c0392b; } }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:1.5rem} h2{margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px;font-size:1.2rem}
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:.92rem}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+  .sos{background:rgba(255,107,107,.12);border-left:4px solid var(--red);padding:12px 16px;border-radius:8px;margin:14px 0}
+  code{background:rgba(127,127,127,.16);padding:1px 6px;border-radius:5px}
+  .foot{color:var(--mut);font-size:.83rem;margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="../00_LEEME.html">← Volver al índice</a></p>
+<h1>📻 Chuletas de Radio</h1>
+
+<div class="sos">
+  <b>🆘 EMERGENCIA</b><br>
+  <b>112</b> — Emergencias general · <b>900 202 202</b> — Salvamento Marítimo (España)<br>
+  <b>VHF Canal 16 (156.800 MHz)</b> — Llamada y socorro marítimo (voz) · <b>Canal 70 (156.525)</b> — Socorro DSC (digital)<br>
+  <b>CB Canal 9 (27.065 MHz)</b> — Emergencia banda ciudadana
+</div>
+
+<h2>Radioafición — frecuencias de llamada / emergencia (IARU R1)</h2>
+<table>
+  <tr><th>Uso</th><th>Frecuencia</th><th>Modo</th></tr>
+  <tr><td>Llamada 2 m (VHF)</td><td>145.500 MHz</td><td>FM</td></tr>
+  <tr><td>Llamada 70 cm (UHF)</td><td>433.500 MHz</td><td>FM</td></tr>
+  <tr><td>Emergencia HF 80 m</td><td>3.760 MHz</td><td>SSB (LSB)</td></tr>
+  <tr><td>Emergencia HF 40 m</td><td>7.110 MHz</td><td>SSB (LSB)</td></tr>
+  <tr><td>Emergencia HF 20 m</td><td>14.300 MHz</td><td>SSB (USB)</td></tr>
+  <tr><td>Emergencia HF 17 m</td><td>18.160 MHz</td><td>SSB (USB)</td></tr>
+  <tr><td>Emergencia HF 15 m</td><td>21.360 MHz</td><td>SSB (USB)</td></tr>
+  <tr><td>APRS 2 m (Europa)</td><td>144.800 MHz</td><td>FM/AFSK</td></tr>
+  <tr><td>Radiosondas AEMET</td><td>~400–406 MHz</td><td>RS41 / GFSK</td></tr>
+</table>
+
+<h2>Canales VHF marítimos útiles</h2>
+<table>
+  <tr><th>Canal</th><th>Frecuencia</th><th>Uso</th></tr>
+  <tr><td><b>16</b></td><td>156.800</td><td>Socorro, urgencia y llamada (escucha obligatoria)</td></tr>
+  <tr><td>70</td><td>156.525</td><td>Socorro digital DSC (no voz)</td></tr>
+  <tr><td>06 / 08 / 72 / 77</td><td>—</td><td>Barco a barco</td></tr>
+  <tr><td>09</td><td>156.450</td><td>Llamada alternativa / marinas / puertos deportivos</td></tr>
+  <tr><td>13</td><td>156.650</td><td>Seguridad de la navegación (puente a puente)</td></tr>
+  <tr><td>10 / 67 / 73</td><td>—</td><td>Coordinación con Salvamento (según zona)</td></tr>
+</table>
+
+<div class="grid">
+<div>
+<h2>Alfabeto fonético (OTAN/ICAO)</h2>
+<table>
+  <tr><td>A Alfa</td><td>B Bravo</td><td>C Charlie</td></tr>
+  <tr><td>D Delta</td><td>E Echo</td><td>F Foxtrot</td></tr>
+  <tr><td>G Golf</td><td>H Hotel</td><td>I India</td></tr>
+  <tr><td>J Juliett</td><td>K Kilo</td><td>L Lima</td></tr>
+  <tr><td>M Mike</td><td>N November</td><td>O Oscar</td></tr>
+  <tr><td>P Papa</td><td>Q Quebec</td><td>R Romeo</td></tr>
+  <tr><td>S Sierra</td><td>T Tango</td><td>U Uniform</td></tr>
+  <tr><td>V Victor</td><td>W Whiskey</td><td>X X-ray</td></tr>
+  <tr><td>Y Yankee</td><td>Z Zulu</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<div>
+<h2>Código Q (los más usados)</h2>
+<table>
+  <tr><td><b>QRZ?</b></td><td>¿Quién me llama?</td></tr>
+  <tr><td><b>QTH</b></td><td>Mi ubicación es…</td></tr>
+  <tr><td><b>QSL</b></td><td>Recibido / confirmo</td></tr>
+  <tr><td><b>QSO</b></td><td>Contacto / comunicación</td></tr>
+  <tr><td><b>QSY</b></td><td>Cambio de frecuencia</td></tr>
+  <tr><td><b>QRM</b></td><td>Interferencia de otras estaciones</td></tr>
+  <tr><td><b>QRN</b></td><td>Interferencia atmosférica (ruido)</td></tr>
+  <tr><td><b>QSB</b></td><td>Desvanecimiento (fading)</td></tr>
+  <tr><td><b>QRP / QRO</b></td><td>Baja / alta potencia</td></tr>
+  <tr><td><b>QRV</b></td><td>Estoy listo</td></tr>
+  <tr><td><b>QRT</b></td><td>Cierro / dejo de transmitir</td></tr>
+  <tr><td><b>QRX</b></td><td>Espere un momento</td></tr>
+</table>
+</div>
+</div>
+
+<h2>Band plan IARU Región 1 (bandas de radioaficionado)</h2>
+<table>
+  <tr><th>Banda</th><th>Rango (MHz)</th><th>Banda</th><th>Rango (MHz)</th></tr>
+  <tr><td>160 m</td><td>1.810 – 2.000</td><td>15 m</td><td>21.000 – 21.450</td></tr>
+  <tr><td>80 m</td><td>3.500 – 3.800</td><td>12 m</td><td>24.890 – 24.990</td></tr>
+  <tr><td>60 m</td><td>5.351 – 5.366</td><td>10 m</td><td>28.000 – 29.700</td></tr>
+  <tr><td>40 m</td><td>7.000 – 7.200</td><td>6 m</td><td>50.000 – 52.000</td></tr>
+  <tr><td>30 m</td><td>10.100 – 10.150</td><td>2 m</td><td>144.000 – 146.000</td></tr>
+  <tr><td>20 m</td><td>14.000 – 14.350</td><td>70 cm</td><td>430.000 – 440.000</td></tr>
+  <tr><td>17 m</td><td>18.068 – 18.168</td><td>23 cm</td><td>1240 – 1300</td></tr>
+</table>
+
+<h2>Código RST (informe de señal)</h2>
+<p><b>R</b>eadability 1–5 (legibilidad) · <b>S</b>trength 1–9 (intensidad) · <b>T</b>one 1–9 (solo CW/Morse).
+Ej.: «59» = perfectamente legible y muy fuerte (voz). «599» = lo mismo en Morse.</p>
+
+<div class="foot">
+  ⚠️ Chuleta de referencia rápida. Las atribuciones y condiciones de uso las fija el <b>CNAF</b> vigente y tu licencia. Verifica antes de transmitir; en 07_RADIO tienes los documentos oficiales (band plan, repetidores, manuales de tus equipos). Transmitir solo en las bandas/potencias autorizadas para tu clase de licencia.
+</div>
+
+</div>
+</body>
+</html>

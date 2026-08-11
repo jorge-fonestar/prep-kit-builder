@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit OFFLINE — Disco GAMMA</title>
+<style>
+  :root{ --bg:#0f1720; --card:#182430; --ink:#e8eef4; --mut:#9fb2c4; --acc:#4aa8ff; --line:#26384a; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f4f7fa; --card:#fff; --ink:#14202b; --mut:#5a6b7a; --acc:#0a66c2; --line:#e2e9f0; } }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:940px;margin:0 auto;padding:22px 18px 60px}
+  header h1{font-size:1.7rem;margin:.2em 0}
+  header p{color:var(--mut);margin:.2em 0 0}
+  h2{margin:32px 0 8px;font-size:1.2rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h3{margin:18px 0 4px;font-size:1rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;font-size:.82rem}
+  table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:.93rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600}
+  code{background:rgba(127,127,127,.16);padding:1px 6px;border-radius:5px;font-size:.9em}
+  a{color:var(--acc)}
+  ol{margin:.4em 0 .2em 1.2em;padding:0} ol li{margin:.35em 0}
+  .start{background:rgba(74,168,255,.08);border-left:3px solid var(--acc);padding:10px 16px;border-radius:6px;margin:16px 0}
+  .foot{color:var(--mut);font-size:.85rem;margin-top:38px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🧰 Kit OFFLINE — Disco «GAMMA»</h1>
+  <p>Conocimiento y herramientas para funcionar sin conexión. Todo lo del disco funciona sin internet.</p>
+</header>
+
+<div class="start">
+  <b>▶ Empieza así:</b>
+  <ol>
+    <li>Instala las apps que necesites desde <code>01_APPS</code>. En Windows, las marcadas <b>(portable)</b> no se instalan: se ejecutan directamente desde el disco.</li>
+    <li>Abre las enciclopedias con <b>Kiwix</b> apuntando a la carpeta <code>02_WIKIS</code>.</li>
+    <li>Para la IA, carga un modelo de <code>04_IA</code> en <b>PocketPal</b> (móvil) o <b>KoboldCpp</b> (PC).</li>
+  </ol>
+</div>
+
+<h2>🧰 Apps — para qué sirven y cómo usarlas</h2>
+
+<h3>Android (carpeta 01_APPS\Android)</h3>
+<table>
+  <tr><th>App</th><th>Para qué</th><th>Cómo usarla</th></tr>
+  <tr><td><b>Kiwix</b></td><td>Leer las enciclopedias y wikis sin conexión</td><td>Instala el APK → en la app, «abrir archivo/carpeta local» → <code>02_WIKIS</code></td></tr>
+  <tr><td><b>Vespucci</b></td><td><b>Ver el mapa SIN conexión</b> (lee el <code>.map</code> del disco)</td><td>Instala el APK → Preferencias → capa de fondo → <b>Mapsforge</b> → elige el <code>.map</code> de <code>03_MAPAS</code>. 100% offline.</td></tr>
+  <tr><td><b>Organic Maps</b></td><td>Mapas/GPS con interfaz más bonita</td><td>Instala el APK; <b>requiere bajar la región una vez con internet</b> (no lee el .map del disco)</td></tr>
+  <tr><td><b>PocketPal</b></td><td>IA local (chat) en el móvil</td><td>Instala el APK → «Load model» → elige un <code>.gguf</code> de <code>04_IA</code></td></tr>
+</table>
+
+<h3>Windows (carpeta 01_APPS\Windows)</h3>
+<table>
+  <tr><th>App</th><th>Para qué</th><th>Cómo usarla</th></tr>
+  <tr><td><b>Kiwix Desktop</b> (portable)</td><td>Leer las enciclopedias (ZIM) en el PC</td><td>Ejecuta <code>Kiwix-Desktop-portable\kiwix-desktop.exe</code> → Ctrl+O → abre los <code>.zim</code> de <code>02_WIKIS</code></td></tr>
+  <tr><td><b>KoboldCpp</b> (portable)</td><td>IA local en el PC</td><td>Ejecuta <code>koboldcpp.exe</code> → elige un <code>.gguf</code> de <code>04_IA</code> → Launch</td></tr>
+  <tr><td><b>AnythingLLM</b></td><td>Pregúntale a tus documentos (RAG offline, con citas)</td><td>Instala <code>AnythingLLMDesktop.exe</code>. Guía: <a href="04_IA/RAG/LEEME-RAG.html">04_IA\RAG\LEEME-RAG.html</a></td></tr>
+  <tr><td><b>KeePassXC</b> (portable)</td><td>Gestor de contraseñas</td><td>Ejecuta <code>KeePassXC-portable\…\KeePassXC.exe</code> → abre tu base <code>.kdbx</code></td></tr>
+  <tr><td><b>SumatraPDF</b> (portable)</td><td>Lector de PDF ligero</td><td>Ejecuta <code>SumatraPDF-portable\SumatraPDF.exe</code> → abre PDFs de 05/06/07</td></tr>
+  <tr><td><b>7-Zip</b> (portable)</td><td>Abrir y crear archivos comprimidos</td><td>Ejecuta <code>7-Zip-portable\7zFM.exe</code></td></tr>
+  <tr><td><b>VLC</b> (portable)</td><td>Reproductor de audio y vídeo</td><td>Ejecuta <code>VLC-portable\…\vlc.exe</code></td></tr>
+  <tr><td><b>VeraCrypt</b></td><td>Cifrar documentos sensibles</td><td>Ejecuta <code>VeraCrypt-Setup.exe</code> → botón <b>«Extract»</b> (crea la versión portable, sin instalar)</td></tr>
+  <tr><td><b>QMapShack</b> (portable)</td><td>Mapas offline en el PC</td><td>Ejecuta <code>QMapShack-portable\qmapshack.exe</code> → añade el mapa <code>.map</code> de <code>03_MAPAS</code></td></tr>
+</table>
+
+<h2>📂 Contenidos del disco</h2>
+<table>
+  <tr><th>Carpeta</th><th>Qué contiene</th></tr>
+  <tr><td><b>02_WIKIS</b></td><td>Enciclopedias y guías, se leen con Kiwix (detalle abajo)</td></tr>
+  <tr><td><b>03_MAPAS</b></td><td>Mapa vectorial de España-Portugal (con relieve). Sin conexión: en PC con QMapShack, en el móvil con Vespucci</td></tr>
+  <tr><td><b>04_IA</b></td><td>Modelos de IA locales (GGUF): ligero (móvil) y más capaz (PC). Subcarpeta <code>RAG</code>: «pregúntale a tus documentos» (AnythingLLM)</td></tr>
+  <tr><td><b>05_SALUD</b></td><td>Primeros auxilios, «Donde no hay doctor», botiquín (PDF)</td></tr>
+  <tr><td><b>06_SUPERVIVENCIA</b></td><td>Agua, alimentos, energía y autosuficiencia off-grid (PDF)</td></tr>
+  <tr><td><b>07_RADIO</b> 📻</td><td>Frecuencias, band plans, manuales y chuletas. <a href="07_RADIO/00_chuletas-radio.html">Abrir chuletas de radio →</a></td></tr>
+  <tr><td><b>08_DOCS_PERSONALES</b></td><td>Tus documentos importantes dentro de un contenedor cifrado (VeraCrypt/KeePassXC)</td></tr>
+  <tr><td><b>09_BIBLIOTECA</b></td><td>Libros y algo de entretenimiento</td></tr>
+  <tr><td><b>10_COMUNICACIONES</b></td><td>Apps de red local/mesh sin internet + web y manual para montar un punto vecinal. <a href="10_COMUNICACIONES/index.html">Abrir →</a></td></tr>
+</table>
+
+<h2>📚 02_WIKIS — enciclopedias incluidas</h2>
+<table>
+  <tr><th>Contenido</th><th>Para qué sirve</th><th>Idioma</th></tr>
+  <tr><td><b>Wikipedia (completa, con imágenes)</b></td><td>Conocimiento general de casi todo</td><td>ES</td></tr>
+  <tr><td><b>MedlinePlus</b></td><td>Salud fiable en lenguaje claro (fuente oficial NIH)</td><td>ES</td></tr>
+  <tr><td>Wikipedia Médica</td><td>Índice médico rápido</td><td>ES</td></tr>
+  <tr><td>EcuRed</td><td>Enciclopedia alternativa (útil para oficios y práctica)</td><td>ES</td></tr>
+  <tr><td>Wikilibros</td><td>Manuales y libros de texto</td><td>ES</td></tr>
+  <tr><td><b>iFixit</b></td><td>Guías para reparar casi cualquier aparato</td><td>EN</td></tr>
+  <tr><td><b>Appropedia</b></td><td>Tecnología apropiada y vida sostenible off-grid</td><td>EN</td></tr>
+  <tr><td>Electronics StackExchange</td><td>Preguntas y respuestas de electrónica</td><td>EN</td></tr>
+  <tr><td>Ham Radio StackExchange</td><td>Radioafición resuelta por la comunidad</td><td>EN</td></tr>
+</table>
+
+<div class="foot">
+  Disco «GAMMA» · formato exFAT.<br>
+  ⚠️ Datos de referencia: verifica siempre la fuente oficial vigente cuando algo sea crítico (frecuencias, dosis médicas, normativa).
+</div>
+
+</div>
+</body>
+</html>

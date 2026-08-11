@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punto de información de emergencia</title>
+<style>
+  :root{ --bg:#0f1720; --card:#182430; --ink:#e8eef4; --mut:#9fb2c4; --acc:#4aa8ff; --line:#26384a; --bad:#ff6b6b; --warn:#f5b544; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f4f7fa; --card:#fff; --ink:#14202b; --mut:#5a6b7a; --acc:#0a66c2; --line:#e2e9f0; --bad:#c0392b; --warn:#b9751a; } }
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:22px 18px 70px}
+  header h1{font-size:1.7rem;margin:.2em 0} header p{color:var(--mut);margin:.2em 0 0}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0;z-index:5;font-size:.92rem}
+  nav a{color:var(--acc);text-decoration:none;margin-right:14px;font-weight:600}
+  h2{margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:1.3rem}
+  a{color:var(--acc)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:640px){.cards{grid-template-columns:1fr}}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .app b{font-size:1rem} .app p{margin:.3em 0 .5em;color:var(--mut);font-size:.9rem}
+  .app a.dl{display:inline-block;font-weight:600}
+  h3{color:var(--mut);text-transform:uppercase;letter-spacing:.03em;font-size:.8rem;margin:18px 0 6px}
+  ul.links{list-style:none;padding:0} ul.links li{padding:8px 0;border-bottom:1px solid var(--line)}
+  ul.links a{font-weight:600}
+  .note{background:rgba(74,168,255,.08);border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:.93rem}
+  .box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .box h4{margin:.1em 0 .4em}
+  .tech{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:26px}
+  .foot{color:var(--mut);font-size:.85rem;margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🆘 Punto de información de emergencia</h1>
+  <p>Información y herramientas útiles, disponibles aquí <b>sin internet</b>. Todo lo de esta página lo puedes abrir o descargar directamente.</p>
+</header>
+
+<nav>
+  <a href="#apps">📲 Aplicaciones</a>
+  <a href="#salud">🩹 Salud</a>
+  <a href="#superviv">🌿 Supervivencia</a>
+  <a href="#mapas">🗺️ Mapas</a>
+  <a href="#radio">📻 Radio</a>
+  <a href="#biblio">📚 Enciclopedias</a>
+  <a href="#ocio">🎬 Entretenimiento</a>
+</nav>
+
+<h2 id="apps">📲 Aplicaciones importantes</h2>
+<p class="note">Descarga la app desde aquí y luego instálala. En Android quizá tengas que permitir "instalar apps de orígenes desconocidos".</p>
+
+<h3>Android</h3>
+<div class="cards">
+  <div class="app"><b>Organic Maps</b><p>Mapas de la zona con fuentes de agua, refugios y servicios, con buscador y sin conexión. (Ver "Mapas" abajo para cargar el mapa).</p><a class="dl" href="../01_APPS/Android/OrganicMaps.apk">⬇ Descargar APK</a></div>
+  <div class="app"><b>Kiwix</b><p>Leer las enciclopedias y guías (Wikipedia, salud…) sin conexión, en tu propio móvil.</p><a class="dl" href="../01_APPS/Android/kiwix-universal.apk">⬇ Descargar APK</a></div>
+  <div class="app"><b>PocketPal (IA)</b><p>Asistente de inteligencia artificial local: haz preguntas sin internet.</p><a class="dl" href="../01_APPS/Android/PocketPal.apk">⬇ Descargar APK</a></div>
+  <div class="app"><b>Briar</b><p>Mensajería cifrada con personas cercanas por Bluetooth o WiFi, sin internet ni servidor.</p><a class="dl" href="apps/Android/Briar.apk">⬇ Descargar APK</a></div>
+  <div class="app"><b>Syncthing</b><p>Copiar y sincronizar ficheros entre dispositivos por la red local.</p><a class="dl" href="apps/Android/Syncthing.apk">⬇ Descargar APK</a></div>
+</div>
+
+<h3>Windows</h3>
+<div class="cards">
+  <div class="app"><b>Kiwix Desktop</b><p>Leer las enciclopedias en el PC.</p><a class="dl" href="../01_APPS/Windows/Kiwix-Desktop-portable/">📁 Abrir carpeta</a></div>
+  <div class="app"><b>Briar Desktop</b><p>Mensajería cifrada sin internet.</p><a class="dl" href="apps/Windows/Briar-Desktop.msi">⬇ Instalador</a></div>
+  <div class="app"><b>SumatraPDF · VLC · 7-Zip</b><p>Leer PDFs, ver vídeo/oír audio, abrir comprimidos.</p><a class="dl" href="../01_APPS/Windows/">📁 Carpeta de apps</a></div>
+  <div class="app"><b>Syncthing</b><p>Sincronizar ficheros entre equipos.</p><a class="dl" href="apps/Windows/syncthing-windows-amd64.zip">⬇ Descargar</a></div>
+</div>
+
+<h3>iPhone / iPad</h3>
+<div class="note"><b>Sin conexión, iOS no permite instalar apps nuevas</b> (requieren la App Store). Usa <b>Safari</b> para leer esta página y abrir las guías en PDF. Si en algún momento tienes conexión, en la App Store existen: <i>Organic Maps</i> (mapas) y <i>Kiwix</i> (enciclopedias).</div>
+
+<h2 id="salud">🩹 Salud y primeros auxilios</h2>
+<ul class="links">
+  <li><a href="../05_SALUD/Donde_no_hay_doctor.pdf">Donde no hay doctor</a> — manual médico para cuando no hay médico cerca.</li>
+  <li><a href="../05_SALUD/Donde_no_hay_dentista.pdf">Donde no hay dentista</a></li>
+  <li><a href="../05_SALUD/Primeros_auxilios_IFRC_2020.pdf">Primeros auxilios (Cruz Roja Internacional)</a></li>
+  <li><a href="../05_SALUD/RCP_basica.pdf">Reanimación (RCP) básica — ilustrada</a></li>
+  <li><a href="../05_SALUD/">📁 Toda la carpeta de salud</a></li>
+</ul>
+
+<h2 id="superviv">🌿 Supervivencia</h2>
+<ul class="links">
+  <li><a href="../06_SUPERVIVENCIA/Agua_SODIS_desinfeccion_solar.pdf">Potabilizar agua con el sol (SODIS)</a></li>
+  <li><a href="../06_SUPERVIVENCIA/Plantas_silvestres_comestibles.pdf">Plantas silvestres comestibles</a></li>
+  <li><a href="../06_SUPERVIVENCIA/Conservacion_alimentos_FAO.pdf">Conservar alimentos sin electricidad</a></li>
+  <li><a href="../06_SUPERVIVENCIA/Solar_FV_aislada_IDAE.pdf">Energía solar autónoma</a></li>
+  <li><a href="../06_SUPERVIVENCIA/Manuales de supervivencia/">📁 Manuales de supervivencia (SAS, scout, huerto…)</a></li>
+</ul>
+
+<h2 id="mapas">🗺️ Mapas de la zona (Organic Maps)</h2>
+<p>Instala <b>Organic Maps</b> (arriba) y copia los mapas de esta carpeta a tu móvil. Muestran agua potable, manantiales, refugios, cuevas, hospitales y farmacias, todo sin conexión.</p>
+<ul class="links">
+  <li><a href="../03_MAPAS/OrganicMaps-mwm/">📁 Mapas de Organic Maps (ficheros .mwm — España, Portugal y zona fronteriza francesa)</a></li>
+  <li><a href="../03_MAPAS/LEEME-mapas.html">Guía: cómo instalar el mapa en Organic Maps (dónde copiar los ficheros)</a></li>
+</ul>
+
+<h2 id="radio">📻 Radio y comunicaciones</h2>
+<ul class="links">
+  <li><a href="../07_RADIO/00_chuletas-radio.html">Chuletas de radio</a> — frecuencias de emergencia, canales, código.</li>
+  <li><a href="../07_RADIO/">📁 Manuales y documentos de radio</a></li>
+</ul>
+<div class="box">
+  <h4>📻 ¿Tienes walkies (PMR446)? Comunicación organizada</h4>
+  <p style="margin:.2em 0">Los walkies PMR446 (los típicos sin licencia, ~1–5 km) sirven de sobra para coordinar al grupo. Acordad unas reglas simples:</p>
+  <ul style="margin:.3em 0">
+    <li><b>Protocolo 3-3-3:</b> en emergencia, encended la radio en el <b>canal 3</b> durante <b>3 minutos</b>, <b>cada 3 horas</b> (a las horas en punto: 00, 03, 06, 09, 12, 15, 18, 21 h). Así todos coincidís a la misma hora en el mismo canal, y el resto del tiempo ahorráis batería.</li>
+    <li><b>Disciplina de radio:</b> escucha antes de hablar · mensajes cortos · identifícate · di <b>"cambio"</b> al terminar de hablar (espero respuesta) y <b>"corto"</b> al cerrar · deletrea con el alfabeto fonético (está en las chuletas).</li>
+    <li><b>Plan del grupo:</b> fijad un <b>canal principal</b> y unas <b>horas de escucha</b> concretas; un canal de reserva por si el principal se satura.</li>
+    <li><b>Ahorra batería:</b> apaga cuando no escuches; aprovecha las franjas del 3-3-3.</li>
+  </ul>
+</div>
+
+<h2 id="biblio">📚 Enciclopedias (para leer en tu dispositivo)</h2>
+<p>Instala <b>Kiwix</b> (arriba) y descarga a tu dispositivo los ficheros de enciclopedia (<code>.zim</code>) que quieras; luego los abres con Kiwix, sin conexión.</p>
+<ul class="links">
+  <li><a href="../02_WIKIS/">📁 Ficheros de enciclopedia (.zim)</a> — elige los que te quepan.</li>
+</ul>
+<div class="note">Ojo con el tamaño en el móvil: la <b>Wikipedia completa</b> ocupa ~40 GB. Para llevar poco peso, coge las pequeñas y útiles: <b>MedlinePlus</b> (salud), <b>Wikipedia Médica</b>, <b>iFixit</b> (reparaciones).</div>
+
+<h2 id="ocio">🎬 Entretenimiento</h2>
+<ul class="links">
+  <li><a href="../09_BIBLIOTECA/">📁 Libros</a> — novelas, relatos y clásicos para leer.</li>
+</ul>
+
+<div class="tech">
+  <b>🛠️ ¿Quieres montar tu propio punto de acceso?</b>
+  <p style="margin:.4em 0 0;color:var(--mut)">Si quieres montar un PC/router para ofrecer todo esto a más gente, tienes el manual detallado (servir los ficheros, crear el punto WiFi, mensajería, privacidad) aquí:</p>
+  <p style="margin:.6em 0 0"><a href="manual-tecnico.html"><b>→ Manual de instalación técnica</b></a></p>
+</div>
+
+<div class="foot">Punto de información de emergencia · funciona sin internet · verifica siempre lo crítico (dosis, frecuencias) con la fuente original.</div>
+
+</div>
+</body>
+</html>

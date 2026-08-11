@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual técnico — Montar tu propio punto de acceso</title>
+<style>
+  :root{ --bg:#0f1720; --card:#182430; --ink:#e8eef4; --mut:#9fb2c4; --acc:#4aa8ff; --line:#26384a; --warn:#f5b544; --bad:#ff6b6b; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f4f7fa; --card:#fff; --ink:#14202b; --mut:#5a6b7a; --acc:#0a66c2; --line:#e2e9f0; --warn:#b9751a; --bad:#c0392b; } }
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+  h1{font-size:1.55rem} h2{margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:1.2rem} h3{margin:18px 0 6px;font-size:1.05rem}
+  code{background:rgba(127,127,127,.16);padding:1px 6px;border-radius:5px;font-size:.9em}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+  a{color:var(--acc)} ol li,ul li{margin:.35em 0}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+  .note{background:rgba(74,168,255,.08);border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .warn{background:rgba(245,181,68,.10);border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .bad{background:rgba(255,107,107,.10);border-left:3px solid var(--bad);padding:10px 14px;border-radius:6px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="index.html">← Volver al portal</a></p>
+<h1>🛠️ Manual técnico — Montar tu propio punto de acceso</h1>
+<p>Objetivo: que un PC o portátil (mejor con <b>batería y/o paneles</b>) ofrezca por WiFi las apps, guías y ficheros del disco, para que la gente <b>los descargue y los use en su propio dispositivo</b>, y puedan comunicarse entre ellos. Todo el software necesario <b>ya está en el disco</b>; no hace falta descargar nada de internet.</p>
+
+<div class="note"><b>Idea:</b> no montamos un servidor complicado. Solo (1) <b>publicamos los ficheros</b> para descargar, (2) creamos el <b>punto WiFi</b>, y (3) repartimos <b>Briar</b> para mensajería. Tiempo: 10–20 min.</div>
+
+<h2>Qué necesitas</h2>
+<ul>
+  <li>Un <b>PC o portátil</b> con Windows o Linux (y energía: batería/paneles).</li>
+  <li>El <b>disco del kit</b>.</li>
+  <li>Un <b>router</b> normal, o basta con el propio PC creando un punto WiFi (hotspot).</li>
+</ul>
+
+<h2>Paso 1 · Publicar los ficheros para descargar</h2>
+<div class="step">
+  <p>Levanta un servidor de ficheros sencillo en la <b>raíz del disco</b>. Así la gente entra desde su móvil/PC y descarga lo que quiera (apps, guías en PDF, mapas, y los ficheros de enciclopedia <code>.zim</code> para leerlos con la app Kiwix en su dispositivo).</p>
+  <pre><b>Con Python</b> (viene en muchos Linux; en Windows instálalo si lo tienes):
+cd F:\           &lt;-- la raíz del disco
+python -m http.server 8000</pre>
+  <p>Averigua la IP del PC en la red local:</p>
+  <pre>Windows:  ipconfig      (busca "Dirección IPv4", p. ej. 192.168.1.50)
+Linux:    ip a          (o: hostname -I)</pre>
+  <p>La gente abre en su navegador <code>http://TU-IP:8000/10_COMUNICACIONES/</code> → ahí está el portal, y desde él descargan apps, guías, mapas y enciclopedias.</p>
+  <div class="bad"><b>⚠️ PRIVACIDAD — muy importante:</b> <code>python -m http.server</code> publica <b>TODO</b> lo que haya bajo la carpeta. Antes de arrancarlo, <b>saca del disco la carpeta <code>08_DOCS_PERSONALES</code></b> (tus documentos privados) o muévela a otro sitio. No compartas nunca datos personales ni contenido privado de otros discos.</div>
+  <p class="note">Si no tienes Python, cualquier servidor web estático vale. También puedes copiar solo las carpetas que quieras compartir a una carpeta nueva y publicar esa.</p>
+</div>
+
+<h2>Paso 2 · Crear el punto WiFi</h2>
+<div class="step">
+  <h3>Opción A — El PC como punto WiFi (lo más rápido)</h3>
+  <pre><b>Windows:</b> Configuración → Red e Internet → "Zona con cobertura inalámbrica"
+   (Mobile hotspot) → actívalo y ponle un nombre (SSID), p. ej. EMERGENCIA.
+
+<b>Linux:</b> nmcli device wifi hotspot ssid EMERGENCIA password "loquesea"</pre>
+  <h3>Opción B — Un router normal</h3>
+  <p>Conecta el PC al router (por cable o WiFi). La gente se une a la WiFi del router; el PC hace de servidor con la IP y el puerto del Paso 1.</p>
+  <p class="note">Reparte un cartel con: <b>nombre de la WiFi</b> y la dirección <code>http://IP:8000/10_COMUNICACIONES/</code>.</p>
+</div>
+
+<h2>Paso 3 · Mensajería entre personas</h2>
+<div class="step">
+  <ul>
+    <li><b>Briar</b> — es lo principal. No necesita servidor ni configuración: cada persona instala el APK (Android) o el programa de escritorio, y se añaden entre sí por <b>Bluetooth o por la WiFi local</b>. Mensajería cifrada de persona a persona. Reparte el APK desde el portal.</li>
+    <li><b>Syncthing</b> — opcional, para <b>sincronizar carpetas</b> de ficheros entre varios dispositivos por la red local.</li>
+  </ul>
+  <p class="note">Para copiar TODO el kit a otro PC/móvil, lo más simple es <b>copiar el disco</b> directamente; no necesitas ninguna app para eso.</p>
+</div>
+
+<h2>Energía y autonomía</h2>
+<p>Lo más sostenible es un <b>portátil</b> (o un mini-PC de bajo consumo) con un router pequeño. Consume poco. Si la energía es escasa, enciende el punto <b>por franjas horarias</b> anunciadas (p. ej. mañana y tarde) y apágalo el resto.</p>
+
+<div class="warn"><b>Recordatorio de seguridad:</b> comparte solo conocimiento útil (enciclopedias, salud, mapas, radio, supervivencia, libros). <b>Nunca</b> publiques <code>08_DOCS_PERSONALES</code> ni contenido personal. Y verifica siempre lo crítico (dosis médicas, frecuencias) con la fuente original.</div>
+
+</div>
+</body>
+</html>

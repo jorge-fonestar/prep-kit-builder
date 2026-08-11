@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapas offline — Organic Maps (móvil) y QMapShack (PC)</title>
+<style>
+  :root{ --bg:#0f1720; --card:#182430; --ink:#e8eef4; --mut:#9fb2c4; --acc:#4aa8ff; --line:#26384a; --warn:#f5b544; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f4f7fa; --card:#fff; --ink:#14202b; --mut:#5a6b7a; --acc:#0a66c2; --line:#e2e9f0; --warn:#b9751a; } }
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 60px}
+  h1{font-size:1.5rem} h2{margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:1.18rem}
+  code{background:rgba(127,127,127,.16);padding:1px 6px;border-radius:5px;font-size:.9em}
+  a{color:var(--acc)} ol li{margin:.45em 0} ul li{margin:.25em 0}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+  .note{background:rgba(74,168,255,.08);border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .warn{background:rgba(245,181,68,.10);border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="../00_LEEME.html">← Índice del kit</a></p>
+<h1>🗺️ Mapas offline</h1>
+<p>Muestran fuentes de agua potable, manantiales, refugios, cuevas, hospitales y farmacias, con buscador y <b>sin conexión</b>. Cobertura: <b>España completa, Portugal y los Pirineos Atlánticos</b> (frontera con Francia).</p>
+
+<h2>📱 Móvil — Organic Maps (recomendado)</h2>
+<div class="step">
+  <ol>
+    <li>Instala <code>01_APPS\Android\OrganicMaps.apk</code>. <b>Ábrelo una vez y ciérralo</b> (para que cree su carpeta de datos).</li>
+    <li>Copia los ficheros <code>.mwm</code> de <code>03_MAPAS\OrganicMaps-mwm\260624\</code> (incluidos <code>World.mwm</code> y <code>WorldCoasts.mwm</code>) al móvil, a la carpeta:
+      <br><code>Android/data/app.organicmaps.web/files/260624/</code>
+      <br>(crea la subcarpeta <code>260624</code> si no existe; si la carpeta de la app se llama <code>app.organicmaps</code> en vez de <code>app.organicmaps.web</code>, usa esa).</li>
+    <li>Abre Organic Maps: los mapas ya están, <b>sin descargar nada</b>. Busca lugares, mide distancias, navega.</li>
+  </ol>
+  <div class="warn"><b>Android 11 o superior</b> restringe el acceso a <code>Android/data</code>. Para copiar ahí usa un gestor de archivos con permiso (p. ej. <b>MiXplorer</b>, <b>Solid Explorer</b>, <b>Material Files</b>), o conéctalo al PC por cable y copia desde el ordenador.</div>
+  <div class="note">Los mapas son de la versión <b>260624</b> (jun-2026), que corresponde a este APK. Si tu Organic Maps mostrara otra versión de datos (Ajustes → Acerca de), habría que usar esa carpeta; avísame y lo ajusto.</div>
+</div>
+
+<h2>💻 PC — QMapShack</h2>
+<p>Organic Maps <b>no tiene versión de Windows</b>. En el PC se usa el mapa vectorial Mapsforge con QMapShack:</p>
+<div class="step">
+  <ol>
+    <li>Abre <code>01_APPS\Windows\QMapShack-portable\qmapshack.exe</code>.</li>
+    <li>Añade la carpeta <code>03_MAPAS\Spain-Portugal-Mapsforge</code> y activa el mapa.</li>
+    <li>En las propiedades del mapa, elige el tema <code>03_MAPAS\Elevate-theme\Elevate.xml</code> (para que salgan iconos de agua, refugios, etc.).</li>
+  </ol>
+  <p class="note">En Linux, Organic Maps sí existe (Flatpak) y puede usar estos mismos <code>.mwm</code>.</p>
+</div>
+
+<h2>🧭 Qué encontrarás</h2>
+<ul>
+  <li><b>Agua:</b> fuentes potables, manantiales, pozos, puntos de agua.</li>
+  <li><b>Cobijo:</b> refugios de montaña, refugios libres, cuevas, zonas de acampada.</li>
+  <li><b>Servicios:</b> hospitales, farmacias, médicos, bomberos, gasolineras, supermercados.</li>
+</ul>
+<div class="note">Que un punto aparezca depende de que esté mapeado en OpenStreetMap. Zonas de montaña/senderismo están muy bien cubiertas. Verifica sobre el terreno lo crítico.</div>
+
+</div>
+</body>
+</html>

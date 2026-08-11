@@ -1,0 +1,30 @@
+﻿Spain_Andalusia_Granada
+Spain_Andalusia_Sevilla
+Spain_Aragon
+Spain_Balearic Islands
+Spain_Basque Country
+Spain_Canary Islands
+Spain_Cantabria
+Spain_Castile and Leon_East
+Spain_Castile and Leon_West
+Spain_Castile-La Mancha
+Spain_Catalonia_Provincia de Barcelona
+Spain_Catalonia_Provincia de Girona
+Spain_Catalonia_Provincia de Lleida
+Spain_Catalonia_Provincia de Tarragona
+Spain_Ceuta
+Spain_Community of Madrid
+Spain_Comunidad Foral de Navarra
+Spain_Extremadura
+Spain_Galicia_North
+Spain_Galicia_South
+Spain_La Rioja
+Spain_Melilla
+Spain_Principado de Asturias
+Spain_Region de Murcia
+Spain_Valencian Community
+Portugal_Islands
+Portugal_Porto
+Portugal_South
+Portugal_Viseu
+France_Aquitaine_Pyrenees-Atlantiques

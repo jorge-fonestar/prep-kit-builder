@@ -1,0 +1,32 @@
+# --- Contenido descargado: NUNCA subir (tamaño + licencias) ---
+*.zim
+*.gguf
+*.mwm
+*.pdf
+*.apk
+*.exe
+*.msi
+*.map
+*.zip
+*.tar.gz
+*.7z
+*.AppImage
+*.deb
+*.gif
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.mp3
+
+# --- Datos personales / privados: JAMÁS ---
+08_DOCS_PERSONALES/
+09_BIBLIOTECA/
+*.kdbx
+*.hc
+*.vc
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+desktop.ini

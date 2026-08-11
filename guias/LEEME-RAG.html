@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG offline — Manual completo</title>
+<style>
+  :root{ --bg:#0f1720; --card:#182430; --ink:#e8eef4; --mut:#9fb2c4; --acc:#4aa8ff; --line:#26384a; --ok:#37c26b; --warn:#f5b544; --bad:#ff6b6b; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f4f7fa; --card:#fff; --ink:#14202b; --mut:#5a6b7a; --acc:#0a66c2; --line:#e2e9f0; --ok:#1a9e52; --warn:#b9751a; --bad:#c0392b; } }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:920px;margin:0 auto;padding:22px 18px 60px}
+  h1{font-size:1.6rem;margin:.2em 0} h2{margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:1.2rem}
+  code{background:rgba(127,127,127,.16);padding:1px 6px;border-radius:5px;font-size:.9em}
+  a{color:var(--acc)}
+  ol{padding-left:1.2em} ol li{margin:.5em 0} ul{margin:.3em 0 .3em 1.1em;padding:0} ul li{margin:.25em 0}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+  .step h3{margin:.1em 0 .5em;font-size:1.05rem}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut)}
+  .note{background:rgba(74,168,255,.08);border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .warn{background:rgba(245,181,68,.10);border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .ok{color:var(--ok);font-weight:600} .bad{color:var(--bad);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="../../00_LEEME.html">← Índice del kit</a></p>
+<h1>🤖 RAG offline — Manual completo</h1>
+<p>«Pregúntale a tus documentos» sin conexión: haces una pregunta en español y la IA responde <b>citando el PDF</b> de donde sale, sin inventar. Este manual recoge la <b>configuración que funciona</b> y los <b>fallos que ya resolvimos</b>.</p>
+
+<div class="note"><b>Idea en una frase:</b> el <b>embedder</b> construye y busca el índice (debe ser <b>multilingüe</b>); <b>KoboldCpp+Qwen</b> redacta la respuesta. Son dos piezas distintas.</div>
+
+<h2>🧩 Piezas (todo está en el disco)</h2>
+<table>
+  <tr><th>Pieza</th><th>Dónde</th><th>Función</th></tr>
+  <tr><td>KoboldCpp</td><td><code>01_APPS\Windows\koboldcpp.exe</code></td><td>Sirve el modelo Qwen (motor de generación)</td></tr>
+  <tr><td>Modelo Qwen</td><td><code>04_IA\Qwen2.5-7B…gguf</code> (o el <code>3B</code>)</td><td>Redacta las respuestas</td></tr>
+  <tr><td>AnythingLLM</td><td><code>01_APPS\Windows\AnythingLLMDesktop.exe</code></td><td>Lee PDFs, indexa, busca y cita (el RAG)</td></tr>
+  <tr><td>Corpus</td><td><code>04_IA\RAG\corpus\</code></td><td>Los PDFs, ya clasificados por tema</td></tr>
+</table>
+
+<h2>🛠️ Montaje que funciona (una vez)</h2>
+
+<div class="step">
+  <h3>1 · Arranca el modelo con KoboldCpp</h3>
+  <ol>
+    <li>Ejecuta <code>koboldcpp.exe</code> → <b>Browse</b> → elige <code>04_IA\Qwen2.5-7B-Instruct-Q4_K_M.gguf</code> (o el <b>3B</b>, mucho más rápido en CPU).</li>
+    <li>Context Size <b>8192</b> → <b>Launch</b>. Queda sirviendo en <code>http://localhost:5001</code>. Deja la ventana abierta.</li>
+    <li>El <b>Model ID</b> lo ves en <code>http://localhost:5001/v1/models</code> (ej. <code>koboldcpp/Qwen2.5-7B-Instruct-Q4_K_M</code>).</li>
+  </ol>
+</div>
+
+<div class="step">
+  <h3>2 · AnythingLLM → proveedor de LLM = KoboldCpp</h3>
+  <p>Ajustes de la instancia → <b>Proveedor de IA → LLM</b>:</p>
+  <ul>
+    <li><b>Proveedor:</b> <b>KoboldCPP</b> (o <i>Generic OpenAI</i> / <i>LocalAI</i>).</li>
+    <li><b>Base URL:</b> <code>http://localhost:5001/v1</code></li>
+    <li><b>Model ID:</b> el de arriba (ej. <code>koboldcpp/Qwen2.5-7B-Instruct-Q4_K_M</code>)</li>
+    <li><b>API Key:</b> cualquier cosa (ej. <code>local</code>) · <b>Context window:</b> <code>8192</code> → Guarda.</li>
+  </ul>
+  <p class="warn"><b class="bad">NO uses «Import GGUF file» / el Ollama interno de AnythingLLM.</b> Importa el modelo pero pierde su plantilla de chat y los <i>stop tokens</i> → la respuesta entra en <b>bucle infinito</b> repitiéndose. KoboldCpp lo sirve bien.</p>
+</div>
+
+<div class="step">
+  <h3>3 · Embedder e índice</h3>
+  <ul>
+    <li><b>Incrustador (Embedder):</b> proveedor <b>AnythingLLM</b> → Model Preference = <b class="ok">multilingual-e5-small</b>. <b class="bad">NO uses all-MiniLM-L6-v2</b> (es solo inglés → con documentos y preguntas en español no encuentra nada).</li>
+    <li><b>Base de datos vectorial:</b> <b>LanceDB</b> (por defecto, local).</li>
+  </ul>
+</div>
+
+<div class="step">
+  <h3>4 · Un workspace por tema y cargar sus PDFs</h3>
+  <ol>
+    <li>Crea 3 workspaces: <b>Salud</b>, <b>Supervivencia</b>, <b>Radio</b>.</li>
+    <li>En cada uno: subir documentos → arrastra los PDFs de su subcarpeta del corpus → <b>Move to Workspace</b> → <b>Save and Embed</b>.</li>
+    <li>Indexar tarda unos minutos por workspace (solo la primera vez). Comprueba en <b>Base de datos vectorial</b> que el «Recuento de vectores» sube a miles.</li>
+  </ol>
+</div>
+
+<div class="step">
+  <h3>5 · Ajustes de chat de cada workspace</h3>
+  <ul>
+    <li><b>Modo de chat:</b> <b>Consulta</b> (responde solo con tus documentos; ideal en médico). <i>(«Agente» no; «Chat» mezcla conocimiento del modelo.)</i></li>
+    <li><b>Umbral de similitud:</b> <b>Bajo (≥ .25)</b> · <b>Fragmentos de contexto:</b> <b>4</b> (puedes subir a 6).</li>
+    <li><b>Prompt del sistema</b> (opcional, mejora las respuestas): <br>
+      <code>Responde EN ESPAÑOL basándote ÚNICAMENTE en el contexto. Si no está en el contexto, dilo y no lo inventes. Indica el documento de origen. En salud, aclara que es referencia y que ante una urgencia hay que acudir a atención profesional.</code></li>
+  </ul>
+</div>
+
+<h2>🗂️ Clasificación (un workspace por contexto)</h2>
+<table>
+  <tr><th>Workspace</th><th>Embeber</th><th>Responde de…</th></tr>
+  <tr><td><b>Salud</b></td><td><code>corpus\01_Salud</code></td><td>primeros auxilios, «Donde no hay doctor/dentista», RCP</td></tr>
+  <tr><td><b>Supervivencia</b></td><td><code>corpus\02_Supervivencia</code></td><td>SAS/scout, agua, alimentos, plantas comestibles, huerto, solar</td></tr>
+  <tr><td><b>Radio</b></td><td><code>corpus\03_Radio</code></td><td>CNAF, band plans, manuales de equipos</td></tr>
+  <tr><td><i>Técnico (futuro)</i></td><td><i>pendiente</i></td><td><i>electrónica/reparación/carpintería (en 06_SUPERVIVENCIA\Manuales) + iFixit</i></td></tr>
+</table>
+<div class="note"><b>Principios de un buen RAG:</b> solo texto útil (fuera PDFs escaneados sin texto) · sin duplicados · pocos workspaces coherentes (3–5) · pregunta siempre en el workspace del tema.</div>
+
+<h2>🛟 Problemas frecuentes y solución</h2>
+<table>
+  <tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr>
+  <tr><td>«There is no relevant information in this workspace»</td><td>Embedder en inglés (all-MiniLM) con contenido en español</td><td>Cambia el embedder a <b>multilingual-e5-small</b> y <b>RE-EMBEBE</b> (quita los PDFs del workspace y vuelve a añadirlos)</td></tr>
+  <tr><td>La respuesta se <b>repite en bucle</b> sin parar</td><td>Estás generando con el Ollama interno (Import GGUF): pierde plantilla y stops</td><td>Usa <b>KoboldCpp</b> como proveedor de LLM (paso 2)</td></tr>
+  <tr><td><code>model is required</code></td><td>El campo Model ID está vacío</td><td>Rellena el <b>Model ID</b> (ej. <code>koboldcpp/Qwen2.5-7B-Instruct-Q4_K_M</code>)</td></tr>
+  <tr><td>Tarda <b>minutos</b> en responder</td><td>Modelo 7B en CPU y/o demasiado contexto</td><td>Usa el <b>3B</b> en KoboldCpp; baja «Fragmentos» a 4; no pongas el umbral en «sin restricción»</td></tr>
+  <tr><td>Cambié el embedder y dejó de encontrar</td><td>Los vectores viejos no valen con otro embedder</td><td><b>RE-EMBEBE</b> los documentos</td></tr>
+</table>
+
+<h2>💾 Persistencia (importante)</h2>
+<p>El índice se guarda <b>solo</b> en el PC donde lo creas, en <code>%APPDATA%\anythingllm-desktop\storage</code>. Al reabrir AnythingLLM tus workspaces siguen ahí, <b>sin re-embeber</b>.</p>
+<p><b>Este disco NO lleva el índice a propósito</b> (son ~0,5 GB específicos de ese PC). En otro equipo: instalas AnythingLLM, arrancas KoboldCpp, y <b>vuelves a embeber el corpus</b> (unos minutos). Todo lo necesario (app, modelo, corpus) ya está en el disco.</p>
+<p class="note"><b>Avanzado (opcional):</b> si quieres conservar el índice en TU propio PC para no re-embeber, copia la carpeta <code>%APPDATA%\anythingllm-desktop\storage</code> (basta con <code>documents</code>, <code>lancedb</code>, <code>vector-cache</code>, <code>anythingllm.db</code> y <code>models\MintplexLabs\multilingual-e5-small</code>). Pero no hace falta llevarlo en el kit.</p>
+
+<div class="note" style="margin-top:22px"><b>Fase 2 (cuando quieras):</b> añadir el conocimiento de las <b>ZIM</b> (MedlinePlus/WikiMed → Salud; iFixit/Appropedia → nuevo workspace Técnico; Ham → Radio) volcándolas a texto e indexándolas.</div>
+
+</div>
+</body>
+</html>
